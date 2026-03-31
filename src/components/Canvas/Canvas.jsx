@@ -1,14 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useEditor } from "../../context/EditorContext";
+import { getCanvasCoordinates } from "./useCanvas";
 
 export default function Canvas() {
   const canvasRef = useRef(null);
   const isDrawing = useRef(false);
 
-  const { state } = useEditor();
+  const { state, dispatch, ACTIONS } = useEditor();
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    dispatch({ type: ACTIONS.SET_CANVAS, payload: canvas });
+
     const ctx = canvas.getContext("2d");
 
     canvas.width = 600;
@@ -24,6 +27,11 @@ export default function Canvas() {
 
   const stopDrawing = () => {
     isDrawing.current = false;
+
+    dispatch({
+      type: ACTIONS.SAVE_STATE,
+      payload: canvasRef.current.toDataURL(),
+    });
   };
 
   const draw = (e) => {
@@ -32,14 +40,9 @@ export default function Canvas() {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
 
-    const rect = canvas.getBoundingClientRect();
+    const { x, y } = getCanvasCoordinates(canvas, e);
 
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    ctx.strokeStyle =
-      state.tool === "eraser" ? "#ffffff" : state.color;
-
+    ctx.strokeStyle = state.tool === "eraser" ? "#ffffff" : state.color;
     ctx.lineWidth = state.brushSize;
 
     ctx.lineTo(x, y);
@@ -58,6 +61,8 @@ export default function Canvas() {
       style={{
         border: "2px solid black",
         background: "white",
+        display: "block",
+        margin: "0 auto",
       }}
     />
   );
