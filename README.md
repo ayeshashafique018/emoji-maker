@@ -26,13 +26,6 @@ Live Demo: https://emoji-maker-pi.vercel.app/
 - Frontend: HTML, CSS, JavaScript / React  
 - Styling: Tailwind CSS / CSS3  
 - Canvas / Graphics: Fabric.js / Canvas API  
-- Backend (optional): Node.js / Express  
+ 
 
 ---
-
-## 📦 Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/emoji-maker.git
