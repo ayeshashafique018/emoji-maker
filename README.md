@@ -1,16 +1,38 @@
-# React + Vite
+# 🎨 Emoji Maker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and powerful Emoji Maker application that allows users to create, customize, and export their own unique emojis easily.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 🎭 Create custom emojis from scratch  
+- 🎨 Customize colors, shapes, and styles  
+- 😊 Add facial expressions and elements  
+- 💾 Download emojis in high quality (PNG/SVG)  
+- 📱 Responsive and user-friendly interface  
+- ⚡ Fast and lightweight  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Demo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Live Demo: https://emoji-maker-pi.vercel.app/
+
+---
+
+## 🛠️ Tech Stack
+
+- Frontend: HTML, CSS, JavaScript / React  
+- Styling: Tailwind CSS / CSS3  
+- Canvas / Graphics: Fabric.js / Canvas API  
+- Backend (optional): Node.js / Express  
+
+---
+
+## 📦 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/emoji-maker.git
